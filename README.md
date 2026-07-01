@@ -103,6 +103,9 @@ garch:
   refit_every: 1
 ```
 
+El motor utiliza como principales inputs la lista de activos financieros, los pesos iniciales del portafolio, el monto de inversión, el horizonte histórico, el nivel de confianza para VaR/Expected Shortfall y los parámetros de backtesting, optimización y walk-forward. Estos inputs se definen en el archivo config/config.yaml, por lo que no es necesario modificar directamente el código fuente para cambiar el análisis. Los precios históricos de los activos se descargan automáticamente desde Yahoo Finance mediante la librería yfinance, usando los tickers definidos en la configuración, por ejemplo SPY, AAPL, TLT, IEF, LQD y AGG. Para analizar otro portafolio, basta con editar config/config.yaml: cambiar la lista de assets, ajustar los weights para que sumen 1, modificar initial_investment, confidence_level, lookback_window, fechas, restricciones por activo o clase de activo, y luego ejecutar nuevamente python main.py --config config/config.yaml.
+
+
 ## Nota
 
 Los resultados dependen de datos históricos y supuestos del modelo. No constituye recomendación de inversión.
