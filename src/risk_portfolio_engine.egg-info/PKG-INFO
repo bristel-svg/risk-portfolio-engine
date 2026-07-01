@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: risk-portfolio-engine
+Version: 1.0.0
+Summary: Motor institucional de riesgo de mercado y optimización de portafolios.
+Requires-Python: >=3.10

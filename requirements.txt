@@ -1,0 +1,12 @@
+yfinance
+plotly
+scipy
+seaborn
+matplotlib
+pandas
+numpy
+scikit-learn
+cvxpy
+PyYAML
+arch
+pytest

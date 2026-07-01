@@ -1,0 +1,66 @@
+project_name: Motor Institucional de Riesgo de Mercado y Optimización
+assets: [SPY, AAPL, TLT, IEF, LQD, AGG]
+weights:
+  SPY: 0.35
+  AAPL: 0.15
+  TLT: 0.15
+  IEF: 0.15
+  LQD: 0.10
+  AGG: 0.10
+asset_classes:
+  SPY: Equity
+  AAPL: Equity
+  TLT: Fixed Income
+  IEF: Fixed Income
+  LQD: Credit
+  AGG: Fixed Income
+asset_bounds:
+  SPY: [0.00, 0.45]
+  AAPL: [0.00, 0.20]
+  TLT: [0.00, 0.30]
+  IEF: [0.00, 0.35]
+  LQD: [0.00, 0.25]
+  AGG: [0.00, 0.35]
+class_bounds:
+  Equity: [0.25, 0.70]
+  Fixed Income: [0.20, 0.70]
+  Credit: [0.00, 0.25]
+initial_investment: 1000000
+confidence_level: 0.99
+trading_days: 252
+history_years: 5
+risk_free_rate: 0.04
+lookback_window: 252
+ewma_lambda: 0.94
+mc_simulations: 50000
+seed: 42
+transaction_cost_bps: 5
+walk_forward:
+  enabled: true
+  lookback_days: 504
+  rebalance_step_days: 21
+  max_periods: 60
+  strategies: [Actual, MinVar, MaxSharpe, RiskParity, MaxDiversification, CVaR]
+garch:
+  enabled: true
+  lookback_days: 504
+  refit_every: 1
+  max_forecasts: 750
+cvar:
+  target_return_mode: current
+  target_return_floor: risk_free
+  mean_cvar_tradeoff: 4.0
+  ridge_penalty: 0.000001
+black_litterman:
+  tau: 0.05
+  risk_aversion: 2.5
+  views:
+    - name: SPY retorno anual esperado 7%
+      weights: {SPY: 1.0}
+      value: 0.07
+      confidence: 0.55
+    - name: AAPL supera a SPY en 2% anual
+      weights: {AAPL: 1.0, SPY: -1.0}
+      value: 0.02
+      confidence: 0.50
+output_dir: outputs
